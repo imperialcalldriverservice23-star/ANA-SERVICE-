@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ta">
 <head>
@@ -74,6 +73,8 @@ body{background:#f1f5f9;display:flex;justify-content:center;padding:10px 12px}
 <!-- CUSTOMER MESSAGES -->
 <div class="section-card">
 <div class="section-title">💬 CUSTOMER MESSAGES</div>
+
+<button class="btn btn-green" onclick="sendBookNow()">🚖 BOOK NOW LINK</button>
 
 <div class="btn-grid">
 <button class="btn btn-teal" onclick="sendWelcome()">🙏 WELCOME</button>
@@ -270,6 +271,22 @@ function closeModalOnOutside(e,id){
 if(e.target.id===id){
 document.getElementById(id).style.display="none";
 }
+}
+
+/* BOOK NOW LINK (சிறிய லிங்க்) */
+
+function sendBookNow(){
+const msg=`🚖 *ANA CALL DRIVER SERVICE*
+
+Dear Customer, to book your driver, please tap the link below and fill in the details. 🙏
+
+👉 https://anacalldrivers.com/book
+
+✅ Time and distance based billing
+✅ Transparent booking
+
+📞 24/7 Helpline: 7358366165`;
+openWhatsApp(msg);
 }
 
 /* OFFICIAL TARIFF WHATSAPP MESSAGE */
