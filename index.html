@@ -29,6 +29,7 @@ body{background:#f1f5f9;display:flex;justify-content:center;padding:10px 12px}
 .btn-green{background:#16a34a;color:white;width:100%}
 .btn-blue{background:#0284c7;color:white;width:100%}
 .btn-red{background:#b91c1c;color:white;width:100%}
+.btn-orange{background:#ea580c;color:white;width:100%}
 .rules-list{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#334155;line-height:1.5}
 .alert-box{background:#fff1f2;border:1px dashed #f43f5e;padding:9px;border-radius:8px;font-size:10px;color:#9f1239;line-height:1.5}
 .modal-overlay{display:none;position:fixed;inset:0;background:#0f172acc;z-index:9999;justify-content:center;align-items:center;padding:10px}
@@ -100,6 +101,7 @@ body{background:#f1f5f9;display:flex;justify-content:center;padding:10px 12px}
 <!-- DRIVER REGISTRATION -->
 <div class="section-card">
 <div class="section-title">🚗 DRIVER ONBOARDING & REGISTRATION</div>
+<button class="btn btn-orange" onclick="sendBillingGuide()">📘 DRIVER BILLING GUIDE</button>
 <button class="btn btn-purple" onclick="sendDriverForm()">📲 SEND DRIVER JOINING FORM (TALLY)</button>
 <button class="btn btn-green" onclick="sendAnaWhatsAppGroup()">💬 ANA வாட்ஸ்அப் குரூப்</button>
 <button class="btn btn-blue" onclick="sendAnaTelegramGroup()">📱 ANA டெலிகிராம் குரூப்</button>
@@ -286,6 +288,35 @@ Dear Customer, to book your driver, please tap the link below and fill in the de
 ✅ Transparent booking
 
 📞 24/7 Helpline: 7358366165`;
+openWhatsApp(msg);
+}
+
+/* DRIVER BILLING GUIDE */
+
+function sendBillingGuide(){
+const msg=`🚖 *ANA CALL DRIVER SERVICE*
+📲 *BILLING APP – டிரைவர்களுக்கான எளிய வழிகாட்டி*
+
+வணக்கம் டிரைவர் அண்ணா! 🙏
+இந்த * Billing App *உங்கள் நன்மைக்காகவே* உருவாக்கப்பட்டது.
+
+💰 *உங்களுக்கு என்ன பலன்?*
+✅ 80 KM-க்கு மேல் சென்றால் *₹100 கூடுதல்* உங்களுக்கு
+✅ இரவு 10 – காலை 5 வரை *₹100 இரவுப் படி*
+✅ கூடுதல் நேரம் *₹100 / மணி*
+✅ கணக்கு எப்போதும் *சரியான தொகை*
+
+🔢 *எப்படிப் பயன்படுத்துவது? (5 படிகள்)*
+1️⃣ கஸ்டமர் இடம் சென்றதும், புக்கிங் செய்தியில் வந்த *Billing Link* திறந்து *"நான் வந்துட்டேன்"* அழுத்தவும்.
+2️⃣ கஸ்டமரிடம் *4 இலக்க Trip ID* கேட்டு உள்ளிட்டு *OK* கொடுக்கவும்.
+3️⃣ *Start KM* பதிவு செய்து, *மீட்டர் போட்டோ + செல்ஃபி* எடுத்து *Start* அழுத்தவும்.
+4️⃣ பயணம் முடிந்ததும் *End KM* பதிவு செய்து, *மீட்டர் போட்டோ* எடுத்து *End* அழுத்தவும்.
+5️⃣ ஆப்பில் வரும் *தொகையை கஸ்டமருக்குக் காட்டி, அந்தத் தொகையை மட்டும்* வாங்கவும்.
+
+🤝 *உங்களையும் ஏமாற்ற மாட்டோம், கஸ்டமரையும் ஏமாற்ற மாட்டோம்.*
+ஒவ்வொரு பயணத்தையும் இந்த ஆப் மூலமே பதிவு செய்யுங்கள்.
+
+📞 சந்தேகம்: 7358366165`;
 openWhatsApp(msg);
 }
 
