@@ -45,7 +45,7 @@ body{background:#f1f5f9;display:flex;justify-content:center;padding:10px 12px}
 .mini-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:9px;font-size:11px;color:#334155;line-height:1.6}
 .btn-whatsapp-share{background:#22c55e;color:white;width:100%;font-size:12px;font-weight:800;padding:13px;border-radius:8px;border:0;cursor:pointer}
 .qr-container{text-align:center;padding:8px 0}
-.qr-image{width:200px;height:200px;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0}
+.qr-image{width:100%;max-width:280px;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0}
 .upi-tag{font-family:monospace;font-size:12px;background:#f1f5f9;padding:7px;border-radius:6px;display:inline-block;margin-top:7px;font-weight:700}
 </style>
 </head>
@@ -82,10 +82,9 @@ body{background:#f1f5f9;display:flex;justify-content:center;padding:10px 12px}
 <button class="btn btn-teal" onclick="openTariffModal()">💰 TARIFF CHART</button>
 </div>
 
-<div class="btn-grid">
-<button class="btn btn-outline" onclick="sendBookingFormat()">📝 BOOKING FORMAT</button>
-<button class="btn btn-outline" onclick="sendLocation()">📍 SEND LOCATION</button>
-</div>
+<button class="btn btn-orange" onclick="shareTariffImage()">🖼️ SEND TARIFF PHOTO</button>
+
+<button class="btn btn-outline" style="width:100%" onclick="sendLocation()">📍 SEND LOCATION</button>
 
 <div class="btn-grid">
 <button class="btn btn-outline" onclick="openQrModal()">💳 SCAN & PAY (QR)</button>
@@ -181,9 +180,8 @@ BOTH HOURS & KILOMETERS ARE CONSIDERED.<br>
 ❤️ YOUR TRUST IS OUR PRIORITY!
 </div>
 
-<button class="btn-whatsapp-share" onclick="shareTariffToWhatsApp()">
-📲 SHARE TARIFF ON WHATSAPP
-</button>
+<button class="btn-whatsapp-share" onclick="shareTariffImage()">🖼️ SEND TARIFF PHOTO</button>
+<button class="btn btn-outline" onclick="shareTariffToWhatsApp()">📲 SEND TARIFF AS TEXT</button>
 
 </div>
 </div>
@@ -198,7 +196,7 @@ BOTH HOURS & KILOMETERS ARE CONSIDERED.<br>
 </div>
 
 <div class="qr-container">
-<img id="qrImageElement" class="qr-image" alt="UPI QR Code">
+<img id="qrImageElement" class="qr-image" src="gpay-qr.png" alt="UPI QR Code">
 <br>
 <span class="upi-tag">anacalldriverservice@okhdfcbank</span>
 </div>
@@ -208,7 +206,7 @@ Scan with <b>Google Pay, PhonePe, Paytm</b> or any UPI App.
 </div>
 
 <button class="btn-whatsapp-share" onclick="shareQrImageDirectly()">📲 SHARE QR PHOTO</button>
-<button class="btn btn-outline" onclick="sendPaymentDetails()">💬 SEND UPI TEXT & QR LINK</button>
+<button class="btn btn-outline" onclick="sendPaymentDetails()">💬 SEND UPI TEXT</button>
 
 </div>
 </div>
@@ -275,6 +273,39 @@ document.getElementById(id).style.display="none";
 }
 }
 
+/* PHOTO SHARE (Tariff / QR) - போனின் Share திரை மூலம் */
+
+async function sharePhoto(fileName,sendName,caption,fallback){
+try{
+const response=await fetch(fileName);
+if(!response.ok)throw new Error("image not found");
+
+const blob=await response.blob();
+const file=new File([blob],sendName,{type:blob.type||"image/jpeg"});
+
+if(navigator.canShare && navigator.canShare({files:[file]})){
+await navigator.share({files:[file],text:caption});
+}else{
+fallback();
+}
+}catch(e){
+if(e && e.name==="AbortError")return;
+fallback();
+}
+}
+
+/* TARIFF PHOTO */
+
+function shareTariffImage(){
+sharePhoto(
+"tariff.jpg",
+"ANA_Call_Driver_Tariff.jpg",
+"🚘 ANA CALL DRIVER SERVICE - Official Tariff Rate Card\n📞 Book: 7358366165",
+shareTariffToWhatsApp
+);
+closeTariffModal();
+}
+
 /* BOOK NOW LINK (சிறிய லிங்க்) */
 
 function sendBookNow(){
@@ -295,10 +326,10 @@ openWhatsApp(msg);
 
 function sendBillingGuide(){
 const msg=`🚖 *ANA CALL DRIVER SERVICE*
-📲 *BILLING APP – டிரைவர்களுக்கான எளிய வழிகாட்டி*
+📲 *BILLING APP – ஓட்டுநர்களுக்கான எளிய வழிகாட்டி*
 
-வணக்கம் டிரைவர் அண்ணா! 🙏
-இந்த * Billing App *உங்கள் நன்மைக்காகவே* உருவாக்கப்பட்டது.
+அன்பான ஓட்டுநரே, 🙏
+இந்த Billing App *உங்கள் நன்மைக்காகவே* உருவாக்கப்பட்டது.
 
 💰 *உங்களுக்கு என்ன பலன்?*
 ✅ 80 KM-க்கு மேல் சென்றால் *₹100 கூடுதல்* உங்களுக்கு
@@ -320,7 +351,7 @@ const msg=`🚖 *ANA CALL DRIVER SERVICE*
 openWhatsApp(msg);
 }
 
-/* OFFICIAL TARIFF WHATSAPP MESSAGE */
+/* OFFICIAL TARIFF WHATSAPP MESSAGE (TEXT) */
 
 function shareTariffToWhatsApp(){
 
@@ -412,25 +443,6 @@ No hidden charges!
 openWhatsApp(msg);
 }
 
-/* BOOKING FORMAT */
-
-function sendBookingFormat(){
-const msg=`📝 *ANA CALL DRIVER SERVICE - BOOKING DETAILS*
-
-டிரைவர் முன்பதிவு செய்ய கீழே உள்ள விவரங்களை நிரப்பி அனுப்பவும்:
-
-👤 வாடிக்கையாளர் பெயர்:
-📍 பிக்கப் இடம் (Pickup Location):
-🏁 சேருமிடம் (Destination):
-📅 தேதி (Date):
-⏰ நேரம் (Pickup Time):
-🚗 கார் வகை (Manual / Automatic):
-⌛ தேவையான பேக்கேஜ் (Hours):
-
-விவரங்கள் கிடைத்தவுடன் டிரைவர் உறுதி செய்யப்படுவார். நன்றி! 🙏`;
-openWhatsApp(msg);
-}
-
 /* LOCATION */
 
 function sendLocation(){
@@ -451,26 +463,14 @@ We will notify you immediately once a driver becomes available. We sincerely apo
 openWhatsApp(msg);
 }
 
-/* PAYMENT DETAILS */
-
-function getQrUrl(size=400){
-const upi="upi://pay?pa=anacalldriverservice@okhdfcbank&pn=ANA%20CALL%20DRIVER%20SERVICE&cu=INR";
-return "https://api.qrserver.com/v1/create-qr-code/?size="+size+"x"+size+"&data="+encodeURIComponent(upi);
-}
-
-document.getElementById("qrImageElement").src=getQrUrl(300);
+/* PAYMENT DETAILS (UPI TEXT) */
 
 function sendPaymentDetails(){
-const qrLink=getQrUrl(400);
-
 const msg=`💳 *ANA CALL DRIVER SERVICE - PAYMENT DETAILS* 📲
 
 📱 *UPI ID:* anacalldriverservice@okhdfcbank
 📞 *GPay / PhonePe Number:* 7358366165
 👤 *Account Name:* ANA Call Driver Service
-
-🖼️ *SCAN & PAY QR CODE:*
-👉 ${qrLink}
 
 பணம் செலுத்திய பின் ரசீதை (Screenshot) அனுப்பவும். நன்றி! 🙏`;
 
@@ -478,30 +478,15 @@ openWhatsApp(msg);
 closeQrModal();
 }
 
-/* SHARE QR PHOTO */
+/* SHARE QR PHOTO (உங்கள் Google Pay QR படம்) */
 
-async function shareQrImageDirectly(){
-const qrUrl=getQrUrl(500);
-
-try{
-const response=await fetch(qrUrl);
-if(!response.ok)throw new Error("QR download failed");
-
-const blob=await response.blob();
-const file=new File([blob],"ANA_Call_Driver_QR.png",{type:"image/png"});
-
-if(navigator.canShare && navigator.canShare({files:[file]})){
-await navigator.share({
-files:[file],
-title:"ANA Call Driver Service - UPI QR Code",
-text:"பயணக் கட்டணத்தைச் செலுத்த இந்த QR Code-ஐ ஸ்கேன் செய்யவும்.\nUPI: anacalldriverservice@okhdfcbank"
-});
-}else{
-sendPaymentDetails();
-}
-}catch(e){
-sendPaymentDetails();
-}
+function shareQrImageDirectly(){
+sharePhoto(
+"gpay-qr.png",
+"ANA_Call_Driver_QR.png",
+"பயணக் கட்டணத்தைச் செலுத்த இந்த QR Code-ஐ ஸ்கேன் செய்யவும்.\nUPI: anacalldriverservice@okhdfcbank",
+sendPaymentDetails
+);
 }
 
 /* DRIVER JOINING FORM */
